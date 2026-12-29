@@ -1,0 +1,153 @@
+=== tb_crc16_ccitt ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:28:06 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_crc16_ccitt/xsim_script.tcl
+# xsim {sim_tb_crc16_ccitt} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: CRC('123456789') = 0x29b1
+PASS: Residual CRC = 0x0000 (crc_ok=1)
+PASS: Single-bit error detected (residual 0xb861)
+TB_CRC16_CCITT: ALL TESTS PASSED
+$finish called at time : 5076 ns : File "./sim/tb_crc16_ccitt.v" Line 104
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:28:08 2026...
+=== tb_manchester ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:28:10 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_manchester/xsim_script.tcl
+# xsim {sim_tb_manchester} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Test1: 64-bit Manchester decode matched (0xa55a00ff123489ab)
+PASS Test2: All-0/All-1 stress decode matched (0x00000000ffffffff)
+PASS Test3: Stuck-low Manchester error flagged cleanly
+TB_MANCHESTER: ALL TESTS PASSED
+$finish called at time : 23162500 ps : File "./sim/tb_manchester.v" Line 150
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:28:12 2026...
+=== tb_rs485_link ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:28:13 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_rs485_link/xsim_script.tcl
+# xsim {sim_tb_rs485_link} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Fwd(exp=0): lid=0x11 def=0x7aaabbbbccccdddd exp=0x000000000000
+PASS Fwd(exp=1): lid=0x22 def=0x4000000000000001 exp=0xcafe00000000
+PASS Fwd(exp=2): lid=0x33 def=0x123456789abcdef0 exp=0xdeadbeef0000
+PASS Fwd(exp=3): lid=0x44 def=0x7fffffffffffffff exp=0x112233445566
+PASS ACK: ctrl=0xad lid=0x44
+PASS CRC Error Injection detected cleanly
+PASS Frame Break / Truncation detected cleanly
+TB_RS485_LINK: ALL TESTS PASSED
+$finish called at time : 85037500 ps : File "./sim/tb_rs485_link.v" Line 171
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:28:15 2026...
+=== tb_sync_controller ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:28:16 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_sync_controller/xsim_script.tcl
+# xsim {sim_tb_sync_controller} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Run: 56us sync active, pulses=4, m_lid=3, s_lid=3
+PASS Clean STOP synchronized on Master and Slave
+PASS Watchdog tripped on 64us missing sync pulse
+TB_SYNC_CONTROLLER: ALL TESTS PASSED
+$finish called at time : 390600 ns : File "./sim/tb_sync_controller.v" Line 104
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:28:18 2026...
+=== tb_front_camera_master ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:28:20 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_front_camera_master/xsim_script.tcl
+# xsim {sim_tb_front_camera_master} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Front Master normal line + ACK
+PASS Front Master camera timeout & link_fault escalation
+TB_FRONT_CAMERA_MASTER: ALL TESTS PASSED
+$finish called at time : 4075 ns : File "./sim/tb_front_camera_master.v" Line 119
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:28:22 2026...
+=== tb_rear_camera_slave ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:28:23 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_rear_camera_slave/xsim_script.tcl
+# xsim {sim_tb_rear_camera_slave} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Rear Slave valid RX + ACK generation
+PASS Rear Slave CRC error NACK generation
+PASS Rear Slave RX timeout handled cleanly
+TB_REAR_CAMERA_SLAVE: ALL TESTS PASSED
+$finish called at time : 2275 ns : File "./sim/tb_rear_camera_slave.v" Line 117
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:28:25 2026...
+=== tb_rice_sorter_top ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:28:27 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_rice_sorter_top/xsim_script.tcl
+# xsim {sim_tb_rice_sorter_top} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Line 0: 4096-px Front(Ch0) + Rear(Ch62) merged & ACKed within 56us!
+PASS Line 1: Ejectors Ch0 and Ch62 fired simultaneously on single clock edge!
+PASS Line 2: CRC bit corruption rejected Front Ch10 & triggered Rear-only fail-safe (Ch2)
+PASS Line 3: Data link break timeout handled cleanly with Rear-only fallback
+PASS Clean Master-Slave STOP verified
+PASS System recovery & normal operation verified (Ch5|Ch6 = 0x0000000000000060)
+TB_RICE_SORTER_TOP: ALL SYSTEM TESTS PASSED
+$finish called at time : 350866567 ps : File "./sim/tb_rice_sorter_top.v" Line 240
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:28:29 2026...

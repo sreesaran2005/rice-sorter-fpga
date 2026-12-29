@@ -1,0 +1,697 @@
+=== CORE 10 TESTBENCHES ===
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/crc16_ccitt.v" into library work
+INFO: [VRFC 10-311] analyzing module crc16_ccitt
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/manchester_dec.v" into library work
+INFO: [VRFC 10-311] analyzing module manchester_dec
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/manchester_enc.v" into library work
+INFO: [VRFC 10-311] analyzing module manchester_enc
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/pixel_binner_63ch.v" into library work
+INFO: [VRFC 10-311] analyzing module pixel_binner_63ch
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/rs485_rx.v" into library work
+INFO: [VRFC 10-311] analyzing module rs485_rx
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/rs485_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module rs485_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/sync_controller.v" into library work
+INFO: [VRFC 10-311] analyzing module sync_controller
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/front/front_camera_master.v" into library work
+INFO: [VRFC 10-311] analyzing module front_camera_master
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/front/front_node_top.v" into library work
+INFO: [VRFC 10-311] analyzing module front_node_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/rear/data_buffer_63b.v" into library work
+INFO: [VRFC 10-311] analyzing module data_buffer_63b
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/rear/ejector_control.v" into library work
+INFO: [VRFC 10-311] analyzing module ejector_control
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/rear/rear_camera_slave.v" into library work
+INFO: [VRFC 10-311] analyzing module rear_camera_slave
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/rear/rear_node_top.v" into library work
+INFO: [VRFC 10-311] analyzing module rear_node_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/top/rice_sorter_top.v" into library work
+INFO: [VRFC 10-311] analyzing module rice_sorter_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_crc16_ccitt.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_crc16_ccitt
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_data_buffer_63b.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_data_buffer_63b
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_ejector_control.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_ejector_control
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_front_camera_master.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_front_camera_master
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_manchester.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_manchester
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_pixel_binner_63ch.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_pixel_binner_63ch
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_rear_camera_slave.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_rear_camera_slave
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_rice_sorter_top.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_rice_sorter_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_rs485_link.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_rs485_link
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim/tb_sync_controller.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_sync_controller
+
+==================== tb_crc16_ccitt ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_crc16_ccitt -s sim_tb_crc16_ccitt --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.crc16_ccitt
+Compiling module work.tb_crc16_ccitt
+Built simulation snapshot sim_tb_crc16_ccitt
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:38:15 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_crc16_ccitt/xsim_script.tcl
+# xsim {sim_tb_crc16_ccitt} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: CRC('123456789') = 0x29b1
+PASS: Residual CRC = 0x0000 (crc_ok=1)
+PASS: Single-bit error detected (residual 0xb861)
+TB_CRC16_CCITT: ALL TESTS PASSED
+$finish called at time : 5076 ns : File "./sim/tb_crc16_ccitt.v" Line 104
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:38:20 2026...
+
+==================== tb_manchester ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_manchester -s sim_tb_manchester --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.manchester_enc_default
+Compiling module work.manchester_dec
+Compiling module work.tb_manchester
+Built simulation snapshot sim_tb_manchester
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:38:24 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_manchester/xsim_script.tcl
+# xsim {sim_tb_manchester} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Test1: 64-bit Manchester decode matched (0xa55a00ff123489ab)
+PASS Test2: All-0/All-1 stress decode matched (0x00000000ffffffff)
+PASS Test3: Stuck-low Manchester error flagged cleanly
+TB_MANCHESTER: ALL TESTS PASSED
+$finish called at time : 23162500 ps : File "./sim/tb_manchester.v" Line 150
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:38:26 2026...
+
+==================== tb_rs485_link ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_rs485_link -s sim_tb_rs485_link --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.crc16_ccitt
+Compiling module work.manchester_enc_default
+Compiling module work.rs485_tx
+Compiling module work.manchester_dec
+Compiling module work.rs485_rx
+Compiling module work.tb_rs485_link
+Built simulation snapshot sim_tb_rs485_link
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:38:30 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_rs485_link/xsim_script.tcl
+# xsim {sim_tb_rs485_link} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Fwd(exp=0): lid=0x11 def=0x7aaabbbbccccdddd exp=0x000000000000
+PASS Fwd(exp=1): lid=0x22 def=0x4000000000000001 exp=0xcafe00000000
+PASS Fwd(exp=2): lid=0x33 def=0x123456789abcdef0 exp=0xdeadbeef0000
+PASS Fwd(exp=3): lid=0x44 def=0x7fffffffffffffff exp=0x112233445566
+PASS ACK: ctrl=0xad lid=0x44
+PASS CRC Error Injection detected cleanly
+PASS Frame Break / Truncation detected cleanly
+TB_RS485_LINK: ALL TESTS PASSED
+$finish called at time : 85037500 ps : File "./sim/tb_rs485_link.v" Line 171
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:38:32 2026...
+
+==================== tb_sync_controller ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_sync_controller -s sim_tb_sync_controller --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.sync_controller_default
+Compiling module work.sync_controller(IS_MASTER=0)
+Compiling module work.tb_sync_controller
+Built simulation snapshot sim_tb_sync_controller
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:38:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_sync_controller/xsim_script.tcl
+# xsim {sim_tb_sync_controller} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Run: 56us sync active, pulses=4, m_lid=3, s_lid=3
+PASS Clean STOP synchronized on Master and Slave
+PASS Watchdog tripped on 64us missing sync pulse
+TB_SYNC_CONTROLLER: ALL TESTS PASSED
+$finish called at time : 390600 ns : File "./sim/tb_sync_controller.v" Line 104
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:38:38 2026...
+
+==================== tb_pixel_binner_63ch ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_pixel_binner_63ch -s sim_tb_pixel_binner_63ch --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.pixel_binner_63ch_default
+Compiling module work.tb_pixel_binner_63ch
+Built simulation snapshot sim_tb_pixel_binner_63ch
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:38:42 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_pixel_binner_63ch/xsim_script.tcl
+# xsim {sim_tb_pixel_binner_63ch} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Line 1: 4096-px exact boundary mapping Ch0/Ch1/Ch61/Ch62 (bad_pix=5)
+TB_PIXEL_BINNER_63CH: ALL TESTS PASSED
+$finish called at time : 25738500 ps : File "./sim/tb_pixel_binner_63ch.v" Line 70
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:38:44 2026...
+
+==================== tb_data_buffer_63b ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_data_buffer_63b -s sim_tb_data_buffer_63b --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.data_buffer_63b
+Compiling module work.tb_data_buffer_63b
+Built simulation snapshot sim_tb_data_buffer_63b
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:38:48 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_data_buffer_63b/xsim_script.tcl
+# xsim {sim_tb_data_buffer_63b} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS OR merge: 0x40000000000000ff latched simultaneously
+PASS AND merge: 0x000000000000000f
+PASS Missing Front fallback preserved Rear data (miss_cnt=1)
+TB_DATA_BUFFER_63B: ALL TESTS PASSED
+$finish called at time : 426 ns : File "./sim/tb_data_buffer_63b.v" Line 114
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:38:50 2026...
+
+==================== tb_ejector_control ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_ejector_control -s sim_tb_ejector_control --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.ejector_control(LINE_PERIOD_CLKS...
+Compiling module work.tb_ejector_control
+Built simulation snapshot sim_tb_ejector_control
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:38:54 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_ejector_control/xsim_script.tcl
+# xsim {sim_tb_ejector_control} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: Channels 0, 31, 62 fired simultaneously after 4-line flight delay
+PASS: Coalesced 108-line (~6.05ms) valve ON + 90-line (~5.04ms) close guard verified
+PASS: force_all_off cleared all 63 channels immediately
+PASS: Autonomous STOP-drain safely closed Ch2 without decision_valid
+TB_EJECTOR_CONTROL: ALL TESTS PASSED
+$finish called at time : 160800 ns : File "./sim/tb_ejector_control.v" Line 142
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:38:56 2026...
+
+==================== tb_front_camera_master ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_front_camera_master -s sim_tb_front_camera_master --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.front_camera_master(DATA_TIMEOUT...
+Compiling module work.tb_front_camera_master
+Built simulation snapshot sim_tb_front_camera_master
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:39:00 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_front_camera_master/xsim_script.tcl
+# xsim {sim_tb_front_camera_master} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Front Master normal line + ACK
+PASS Front Master camera timeout & link_fault escalation
+TB_FRONT_CAMERA_MASTER: ALL TESTS PASSED
+$finish called at time : 4075 ns : File "./sim/tb_front_camera_master.v" Line 119
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:39:02 2026...
+
+==================== tb_rear_camera_slave ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_rear_camera_slave -s sim_tb_rear_camera_slave --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.rear_camera_slave(TURNAROUND_CLK...
+Compiling module work.tb_rear_camera_slave
+Built simulation snapshot sim_tb_rear_camera_slave
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:39:06 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_rear_camera_slave/xsim_script.tcl
+# xsim {sim_tb_rear_camera_slave} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Rear Slave valid RX + ACK generation
+PASS Rear Slave CRC error NACK generation
+PASS Rear Slave RX timeout handled cleanly
+TB_REAR_CAMERA_SLAVE: ALL TESTS PASSED
+$finish called at time : 2275 ns : File "./sim/tb_rear_camera_slave.v" Line 117
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:39:08 2026...
+
+==================== tb_rice_sorter_top ====================
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_rice_sorter_top -s sim_tb_rice_sorter_top --relax 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.sync_controller_default
+Compiling module work.pixel_binner_63ch_default
+Compiling module work.front_camera_master
+Compiling module work.crc16_ccitt
+Compiling module work.manchester_enc_default
+Compiling module work.rs485_tx
+Compiling module work.manchester_dec
+Compiling module work.rs485_rx
+Compiling module work.front_node_top_default
+Compiling module work.sync_controller(IS_MASTER=0)
+Compiling module work.rear_camera_slave
+Compiling module work.data_buffer_63b
+Compiling module work.ejector_control(DEF_ON_LINES=4,D...
+Compiling module work.rear_node_top(DEF_ON_LINES=4,DEF...
+Compiling module work.rice_sorter_top(USE_PIXEL_BINNER...
+Compiling module work.tb_rice_sorter_top
+Built simulation snapshot sim_tb_rice_sorter_top
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:39:15 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_rice_sorter_top/xsim_script.tcl
+# xsim {sim_tb_rice_sorter_top} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Line 0: 4096-px Front(Ch0) + Rear(Ch62) merged & ACKed within 56us!
+PASS Line 1: Ejectors Ch0 and Ch62 fired simultaneously on single clock edge!
+PASS Line 2: CRC bit corruption rejected Front Ch10 & triggered Rear-only fail-safe (Ch2)
+PASS Line 3: Data link break timeout handled cleanly with Rear-only fallback
+PASS Clean Master-Slave STOP verified
+PASS System recovery & normal operation verified (Ch5|Ch6 = 0x0000000000000060)
+TB_RICE_SORTER_TOP: ALL SYSTEM TESTS PASSED
+$finish called at time : 350866567 ps : File "./sim/tb_rice_sorter_top.v" Line 240
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:39:17 2026...
+
+ALL 10 VIVADO TESTBENCHES COMPLETED.
+CORE_EXIT_CODE=0
+=== PHASE 3.10 HARDENED TESTBENCHES ===
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/crc16_ccitt.v" into library work
+INFO: [VRFC 10-311] analyzing module crc16_ccitt
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/manchester_dec.v" into library work
+INFO: [VRFC 10-311] analyzing module manchester_dec
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/manchester_enc.v" into library work
+INFO: [VRFC 10-311] analyzing module manchester_enc
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/pixel_binner_63ch.v" into library work
+INFO: [VRFC 10-311] analyzing module pixel_binner_63ch
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/rs485_rx.v" into library work
+INFO: [VRFC 10-311] analyzing module rs485_rx
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/rs485_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module rs485_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/common/sync_controller.v" into library work
+INFO: [VRFC 10-311] analyzing module sync_controller
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/front/front_camera_master.v" into library work
+INFO: [VRFC 10-311] analyzing module front_camera_master
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/front/front_node_top.v" into library work
+INFO: [VRFC 10-311] analyzing module front_node_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/rear/data_buffer_63b.v" into library work
+INFO: [VRFC 10-311] analyzing module data_buffer_63b
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/rear/ejector_control.v" into library work
+INFO: [VRFC 10-311] analyzing module ejector_control
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/rear/rear_camera_slave.v" into library work
+INFO: [VRFC 10-311] analyzing module rear_camera_slave
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/rear/rear_node_top.v" into library work
+INFO: [VRFC 10-311] analyzing module rear_node_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/wrappers/front_board_wrapper.v" into library work
+INFO: [VRFC 10-311] analyzing module front_board_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/wrappers/rear_board_wrapper.v" into library work
+INFO: [VRFC 10-311] analyzing module rear_board_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/wrappers/spi_reg_slave.v" into library work
+INFO: [VRFC 10-311] analyzing module spi_reg_slave
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/experimental_p310/ejector_control_bram_v2.v" into library work
+INFO: [VRFC 10-311] analyzing module ejector_control_bram_v2
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/experimental_p310/ext_input_sync.v" into library work
+INFO: [VRFC 10-311] analyzing module ext_input_sync
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/experimental_p310/front_board_wrapper_v2.v" into library work
+INFO: [VRFC 10-311] analyzing module front_board_wrapper_v2
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/experimental_p310/rear_board_wrapper_bram_v2.v" into library work
+INFO: [VRFC 10-311] analyzing module rear_board_wrapper_bram_v2
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/experimental_p310/rear_node_top_bram_v2.v" into library work
+INFO: [VRFC 10-311] analyzing module rear_node_top_bram_v2
+INFO: [VRFC 10-2263] Analyzing Verilog file "./rtl/experimental_p310/spi_reg_slave_v2.v" into library work
+INFO: [VRFC 10-311] analyzing module spi_reg_slave_v2
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim_exp/tb_dual_fpga_bram_wrapper.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_dual_fpga_bram_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim_exp/tb_ejector_bram_equiv.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_ejector_bram_equiv
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim_exp/tb_spi_and_safety_audit.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_spi_and_safety_audit
+INFO: [VRFC 10-2263] Analyzing Verilog file "./sim_exp/tb_wrapper_and_spi.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_wrapper_and_spi
+
+--- tb_spi_and_safety_audit ---
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_spi_and_safety_audit -s sim_tb_spi_and_safety_audit --relax -mt off 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.spi_reg_slave
+Compiling module work.sync_controller(IS_MASTER=0)
+Compiling module work.pixel_binner_63ch_default
+Compiling module work.rear_camera_slave
+Compiling module work.manchester_dec
+Compiling module work.crc16_ccitt
+Compiling module work.rs485_rx
+Compiling module work.manchester_enc_default
+Compiling module work.rs485_tx
+Compiling module work.data_buffer_63b
+Compiling module work.ejector_control_default
+Compiling module work.rear_node_top_default
+Compiling module work.rear_board_wrapper
+Compiling module work.ext_input_sync(RESET_VAL=1'b1,DE...
+Compiling module work.spi_reg_slave_v2
+Compiling module work.ejector_control_bram_v2_default
+Compiling module work.rear_node_top_bram_v2_default
+Compiling module work.rear_board_wrapper_bram_v2(SW_DE...
+Compiling module work.ext_input_sync(ASSERT_DEB_CLKS=8...
+Compiling module work.ext_input_sync(RESET_VAL=1'b1,AS...
+Compiling module work.ext_input_sync(ASSERT_DEB_CLKS=8...
+Compiling module work.sync_controller_default
+Compiling module work.front_camera_master
+Compiling module work.front_node_top_default
+Compiling module work.front_board_wrapper_v2(SW_DEB_CL...
+Compiling module work.tb_spi_and_safety_audit
+Built simulation snapshot sim_tb_spi_and_safety_audit
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:39:29 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_spi_and_safety_audit/xsim_script.tcl
+# xsim {sim_tb_spi_and_safety_audit} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+INFO: v2 2 MHz SCK write/read=0155 (exp 0155), min_miso_setup=187 ns
+INFO: v2 4 MHz SCK (+1ns) read=00a5 (exp 00a5), min_miso_setup=63 ns
+INFO: 10ns CS_N hold test -> legacy=00a5 (DROPPED bug!), v2=01fe (FIXED exact!)
+PASS: tb_spi_and_safety_audit ALL PHASE 3.10 HARDENING CHECKS PASSED.
+$finish called at time : 183612500 ps : File "./sim_exp/tb_spi_and_safety_audit.v" Line 299
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:39:31 2026...
+TB_EXIT_tb_spi_and_safety_audit=0
+
+--- tb_ejector_bram_equiv ---
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_ejector_bram_equiv -s sim_tb_ejector_bram_equiv --relax -mt off 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.ejector_control(LINE_PERIOD_CLKS...
+Compiling module work.ejector_control_bram_v2(LINE_PER...
+Compiling module work.tb_ejector_bram_equiv
+Built simulation snapshot sim_tb_ejector_bram_equiv
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:39:37 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_ejector_bram_equiv/xsim_script.tcl
+# xsim {sim_tb_ejector_bram_equiv} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+INFO: Defined Golden Equivalence Sweep passed, errs=0 (cyc=28628)
+INFO: Post-Reset Stale Audit -> golden orig_stale=6 (leaked), v2_stale=0 (suppressed!), first_post_rst_ch2_fired=1
+PASS: tb_ejector_bram_equiv PHASE 3.10 ALL CHECKS PASSED (cyc=53570, v2_stale=0 vs golden orig_stale=6).
+$finish called at time : 1339250 ns : File "./sim_exp/tb_ejector_bram_equiv.v" Line 217
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:39:39 2026...
+TB_EXIT_tb_ejector_bram_equiv=0
+
+--- tb_wrapper_and_spi ---
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_wrapper_and_spi -s sim_tb_wrapper_and_spi --relax -mt off 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.ext_input_sync(ASSERT_DEB_CLKS=4...
+Compiling module work.ext_input_sync(RESET_VAL=1'b1,AS...
+Compiling module work.ext_input_sync(ASSERT_DEB_CLKS=4...
+Compiling module work.spi_reg_slave_v2
+Compiling module work.sync_controller_default
+Compiling module work.pixel_binner_63ch_default
+Compiling module work.front_camera_master
+Compiling module work.crc16_ccitt
+Compiling module work.manchester_enc_default
+Compiling module work.rs485_tx
+Compiling module work.manchester_dec
+Compiling module work.rs485_rx
+Compiling module work.front_node_top_default
+Compiling module work.front_board_wrapper_v2(SW_DEB_CL...
+Compiling module work.ext_input_sync(RESET_VAL=1'b1,DE...
+Compiling module work.sync_controller(IS_MASTER=0)
+Compiling module work.rear_camera_slave
+Compiling module work.data_buffer_63b
+Compiling module work.ejector_control_bram_v2(DEF_ON_L...
+Compiling module work.rear_node_top_bram_v2(DEF_ON_LIN...
+Compiling module work.rear_board_wrapper_bram_v2(DEF_O...
+Compiling module work.tb_wrapper_and_spi
+Built simulation snapshot sim_tb_wrapper_and_spi
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:39:46 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_wrapper_and_spi/xsim_script.tcl
+# xsim {sim_tb_wrapper_and_spi} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: tb_wrapper_and_spi PHASE 3.10 ALL TESTS PASSED.
+$finish called at time : 298210 ns : File "./sim_exp/tb_wrapper_and_spi.v" Line 222
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:39:48 2026...
+TB_EXIT_tb_wrapper_and_spi=0
+
+--- tb_dual_fpga_bram_wrapper ---
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_dual_fpga_bram_wrapper -s sim_tb_dual_fpga_bram_wrapper --relax -mt off 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.ext_input_sync(ASSERT_DEB_CLKS=4...
+Compiling module work.ext_input_sync(RESET_VAL=1'b1,AS...
+Compiling module work.ext_input_sync(ASSERT_DEB_CLKS=4...
+Compiling module work.spi_reg_slave_v2
+Compiling module work.sync_controller_default
+Compiling module work.pixel_binner_63ch_default
+Compiling module work.front_camera_master
+Compiling module work.crc16_ccitt
+Compiling module work.manchester_enc_default
+Compiling module work.rs485_tx
+Compiling module work.manchester_dec
+Compiling module work.rs485_rx
+Compiling module work.front_node_top_default
+Compiling module work.front_board_wrapper_v2(SW_DEB_CL...
+Compiling module work.ext_input_sync(RESET_VAL=1'b1,DE...
+Compiling module work.sync_controller(IS_MASTER=0)
+Compiling module work.rear_camera_slave
+Compiling module work.data_buffer_63b
+Compiling module work.ejector_control_bram_v2(DEF_ON_L...
+Compiling module work.rear_node_top_bram_v2(DEF_ON_LIN...
+Compiling module work.rear_board_wrapper_bram_v2(DEF_O...
+Compiling module work.tb_dual_fpga_bram_wrapper
+Built simulation snapshot sim_tb_dual_fpga_bram_wrapper
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Thu Dec  3 10:39:57 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_dual_fpga_bram_wrapper/xsim_script.tcl
+# xsim {sim_tb_dual_fpga_bram_wrapper} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+INFO: Phase 3.10 Dual-FPGA BRAM rx_ok=5 rx_err=1
+PASS: tb_dual_fpga_bram_wrapper PHASE 3.10 ALL INTEGRATION TESTS PASSED.
+$finish called at time : 533415 ns : File "./sim_exp/tb_dual_fpga_bram_wrapper.v" Line 240
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 10:39:59 2026...
+TB_EXIT_tb_dual_fpga_bram_wrapper=0

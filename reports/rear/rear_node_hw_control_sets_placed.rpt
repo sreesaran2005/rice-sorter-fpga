@@ -1,0 +1,689 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Sat Dec  5 02:17:08 2026
+| Host         : Vivado host running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file rear_node_hw_control_sets_placed.rpt
+| Design       : rear_node_hw
+| Device       : xc7a50t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |   611 |
+|    Minimum number of control sets                        |   611 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |   977 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |   611 |
+| >= 0 to < 4        |     2 |
+| >= 4 to < 6        |     5 |
+| >= 6 to < 8        |     4 |
+| >= 8 to < 10       |     4 |
+| >= 10 to < 12      |    64 |
+| >= 12 to < 14      |     4 |
+| >= 14 to < 16      |     1 |
+| >= 16              |   527 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               0 |            0 |
+| No           | No                    | Yes                    |             202 |           51 |
+| No           | Yes                   | No                     |               0 |            0 |
+| Yes          | No                    | No                     |           32256 |         7505 |
+| Yes          | No                    | Yes                    |            2149 |          575 |
+| Yes          | Yes                   | No                     |               0 |            0 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++--------------------+------------------------------------------------------------+-----------------------------+------------------+----------------+--------------+
+|    Clock Signal    |                        Enable Signal                       |       Set/Reset Signal      | Slice Load Count | Bel Load Count | Bels / Slice |
++--------------------+------------------------------------------------------------+-----------------------------+------------------+----------------+--------------+
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/comm_ok0_out                             | u_rear/u_ejector_ctrl/rst_n |                1 |              1 |         1.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_tx/u_manch_enc/guard_cnt_reg[0]             | u_rear/u_ejector_ctrl/rst_n |                1 |              1 |         1.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_rx/u_manch_dec/idle_high_cnt[3]_i_1_n_0     | u_rear/u_ejector_ctrl/rst_n |                2 |              4 |         2.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_tx/u_manch_enc/clk_cnt[3]_i_1__0_n_0        | u_rear/u_ejector_ctrl/rst_n |                1 |              4 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/turn_cnt[3]_i_1_n_0                      | u_rear/u_ejector_ctrl/rst_n |                1 |              4 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_rx/u_manch_dec/clk_cnt[4]_i_1_n_0           | u_rear/u_ejector_ctrl/rst_n |                2 |              5 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_rx/u_manch_dec/pre_edge_cnt[4]_i_1_n_0      | u_rear/u_ejector_ctrl/rst_n |                2 |              5 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_tx/u_manch_enc/guard_cnt_reg[0]_0[0]        | u_rear/u_ejector_ctrl/rst_n |                1 |              6 |         6.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_sync_slave/gen_slave.high_cnt[5]_i_1_n_0          | u_rear/u_ejector_ctrl/rst_n |                2 |              6 |         3.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_sync_slave/gen_slave.low_cnt[5]_i_1_n_0           | u_rear/u_ejector_ctrl/rst_n |                3 |              6 |         2.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_tx/u_manch_enc/FSM_onehot_state_reg[2][0]   | u_rear/u_ejector_ctrl/rst_n |                1 |              7 |         7.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_rx/u_manch_dec/E[0]                         | u_rear/u_ejector_ctrl/rst_n |                2 |              8 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_sync_slave/gen_slave.line_id[7]_i_1_n_0           | u_rear/u_ejector_ctrl/rst_n |                2 |              8 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/cur_line_id[7]_i_1_n_0                   | u_rear/u_ejector_ctrl/rst_n |                1 |              8 |         8.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_tx/u_manch_enc/E[0]                         | u_rear/u_ejector_ctrl/rst_n |                2 |              8 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[49][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[48][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[7][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[8][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[50][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[4][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[51][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[52][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[9][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[55][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[53][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[57][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[56][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[58][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[59][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[5][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                2 |             10 |         5.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[61][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[60][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[6][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[62][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[54][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[0][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[10][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                5 |             10 |         2.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[11][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[12][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[13][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[14][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[15][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[16][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[18][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[17][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[1][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[19][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[20][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[22][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[21][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[23][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[24][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[26][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[25][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[27][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[29][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[28][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[2][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[30][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[31][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[32][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[34][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[33][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[36][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[35][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[39][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[37][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[38][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[3][9]_i_1_n_0               | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[40][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[42][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[41][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[43][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                4 |             10 |         2.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[44][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[46][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                5 |             10 |         2.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[47][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                2 |             10 |         5.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ch_timer[45][9]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |                3 |             10 |         3.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_rx/timeout_cnt[10]_i_1_n_0                  | u_rear/u_ejector_ctrl/rst_n |                3 |             11 |         3.67 |
+|  clk_40m_IBUF_BUFG | u_rear/u_sync_slave/gen_slave.line_clk_cnt[11]_i_1_n_0     | u_rear/u_ejector_ctrl/rst_n |                4 |             12 |         3.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_sync_slave/gen_slave.wd_cnt                       | u_rear/u_ejector_ctrl/rst_n |                3 |             12 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/wd_cnt[11]_i_1_n_0                       | u_rear/u_ejector_ctrl/rst_n |                3 |             12 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/tx_start4_out                            | u_rear/u_ejector_ctrl/rst_n |                3 |             12 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_tx/u_manch_enc/FSM_onehot_state_reg[3]_0[0] | u_rear/u_ejector_ctrl/rst_n |                4 |             15 |         3.75 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_tx/u_crc16/crc_out[15]_i_1__0_n_0           | u_rear/u_ejector_ctrl/rst_n |                3 |             16 |         5.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_tx/u_manch_enc/FSM_onehot_state_reg[3][0]   | u_rear/u_ejector_ctrl/rst_n |                4 |             16 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_rx/u_manch_dec/timeout_cnt_reg[10][0]       | u_rear/u_ejector_ctrl/rst_n |                3 |             16 |         5.33 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[155][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[178][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[179][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[136][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[143][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[152][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[177][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[17][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[162][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[138][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[161][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[167][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[180][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[182][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[148][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[170][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[140][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[144][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[149][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[150][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[139][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[154][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[164][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[165][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[174][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[137][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[147][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[157][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[145][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[158][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[159][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[166][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[141][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[151][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[160][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[169][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[171][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[175][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[173][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[181][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[15][62]_i_1_n_0            |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[142][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[146][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[153][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[216][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[188][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[217][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[190][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[218][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[202][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[192][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[19][62]_i_1_n_0            |                             |               10 |             63 |         6.30 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[200][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[203][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[191][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[198][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[183][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[195][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[201][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[196][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[205][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[18][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[206][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[207][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[209][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[210][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[186][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[187][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[204][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[184][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[208][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[213][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[197][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[189][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[193][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[199][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[1][62]_i_1_n_0             |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[185][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[20][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[214][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[194][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[212][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[215][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[256][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[25][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[237][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[23][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[223][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[232][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[225][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[246][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[224][62]_i_1_n_0           |                             |               22 |             63 |         2.86 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[24][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[228][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[241][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[244][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[230][62]_i_1_n_0           |                             |               20 |             63 |         3.15 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[22][62]_i_1_n_0            |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[220][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[240][62]_i_1_n_0           |                             |               20 |             63 |         3.15 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[238][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[227][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[249][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[250][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[251][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[226][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[252][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[21][62]_i_1_n_0            |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[255][62]_i_1_n_0           |                             |               20 |             63 |         3.15 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[260][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[261][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[233][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[257][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[221][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[234][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[236][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[243][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[248][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[253][62]_i_1_n_0           |                             |               21 |             63 |         3.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[254][62]_i_1_n_0           |                             |               20 |             63 |         3.15 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[231][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[242][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[247][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[258][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[239][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[245][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[259][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[222][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[229][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[219][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[235][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[267][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[274][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[275][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[269][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[281][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[279][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[268][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[271][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[287][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[288][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[2][62]_i_1_n_0             |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[284][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[300][62]_i_1_n_0           |                             |               10 |             63 |         6.30 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[293][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[270][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[285][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[291][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[277][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[266][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[26][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[290][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[276][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[273][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[262][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[28][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[264][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[278][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[272][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[263][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[292][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[289][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[265][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[295][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[280][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[296][62]_i_1_n_0           |                             |               10 |             63 |         6.30 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[294][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[297][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[298][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[286][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[299][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[29][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[283][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[282][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[27][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[306][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[318][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[324][62]_i_1_n_0           |                             |               10 |             63 |         6.30 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[301][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[303][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[307][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[315][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[312][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[309][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[305][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[31][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[330][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[32][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[331][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[320][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[311][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[325][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[332][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[317][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[319][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[322][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[304][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[328][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[333][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[335][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[336][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[337][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[327][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[313][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[334][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[310][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[314][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[30][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[326][62]_i_1_n_0           |                             |                9 |             63 |         7.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[316][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[323][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[329][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[338][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[339][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[33][62]_i_1_n_0            |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[340][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[302][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[321][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[308][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[361][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[369][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[36][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[347][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[343][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[354][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[363][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[367][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[371][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[342][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[366][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[357][62]_i_1_n_0           |                             |               20 |             63 |         3.15 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[375][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[376][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[378][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[37][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[341][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[365][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[362][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[368][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[344][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[373][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[374][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[379][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[380][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[351][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[382][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[348][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[383][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[384][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[360][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[381][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[385][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[358][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[370][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[386][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[345][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[349][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[356][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[364][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[372][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[377][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[387][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[388][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[346][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[350][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[34][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[352][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[353][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[359][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[35][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[355][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[416][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[417][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[427][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[412][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[407][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[420][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[403][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[434][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[40][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[394][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[402][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[419][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[404][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[41][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[389][62]_i_1_n_0           |                             |               20 |             63 |         3.15 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[431][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[411][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[435][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[418][62]_i_1_n_0           |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[3][62]_i_1_n_0             |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[436][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[401][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[408][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[413][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[399][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[38][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[397][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[428][62]_i_1_n_0           |                             |               10 |             63 |         6.30 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[415][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[391][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[421][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[395][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[410][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[400][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[392][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[414][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[405][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[425][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[424][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[426][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[429][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[406][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[423][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[42][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[390][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[398][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[422][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[432][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[433][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[430][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[409][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[39][62]_i_1_n_0            |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[393][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[396][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[454][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[455][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[463][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[448][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[453][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[451][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[458][62]_i_1_n_0           |                             |               20 |             63 |         3.15 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[464][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[468][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[452][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[462][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[456][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[46][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[470][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[445][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[459][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[43][62]_i_1_n_0            |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[447][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[466][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[443][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[465][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[471][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[438][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[449][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[440][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[467][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[469][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[472][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[444][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[446][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[460][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[461][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[473][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[475][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[437][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[476][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[477][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[45][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[478][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[44][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[474][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[441][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[439][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[450][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[457][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[442][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[489][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[511][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[51][62]_i_1_n_0            |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[497][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[48][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[486][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[500][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[488][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[505][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[506][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[510][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[507][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[482][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[491][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[57][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[492][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[4][62]_i_1_n_0             |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[52][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[480][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[487][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[54][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[483][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[485][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[496][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[479][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[502][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[503][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[49][62]_i_1_n_0            |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[493][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[501][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[504][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[53][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[495][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[499][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[55][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[484][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[56][62]_i_1_n_0            |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[494][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[481][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[58][62]_i_1_n_0            |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[47][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[5][62]_i_1_n_0             |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[508][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[50][62]_i_1_n_0            |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[60][62]_i_1_n_0            |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[509][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[59][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[490][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[498][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[7][62]_i_1_n_0             |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[82][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[62][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[86][62]_i_1_n_0            |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[71][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[76][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[61][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[65][62]_i_1_n_0            |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[6][62]_i_1_n_0             |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[70][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[77][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[80][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[83][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[88][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[64][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[68][62]_i_1_n_0            |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[81][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[69][62]_i_1_n_0            |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[72][62]_i_1_n_0            |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[75][62]_i_1_n_0            |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[74][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[66][62]_i_1_n_0            |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[89][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[8][62]_i_1_n_0             |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[73][62]_i_1_n_0            |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[78][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[63][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[90][62]_i_1_n_0            |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[85][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[91][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[84][62]_i_1_n_0            |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[92][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[67][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[87][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[79][62]_i_1_n_0            |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[95][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[98][62]_i_1_n_0            |                             |               21 |             63 |         3.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[9][62]_i_1_n_0             |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[97][62]_i_1_n_0            |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[93][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[94][62]_i_1_n_0            |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[99][62]_i_1_n_0            |                             |               21 |             63 |         3.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[96][62]_i_1_n_0            |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/buf_rear_we_reg_0[0]                     | u_rear/u_ejector_ctrl/rst_n |               10 |             63 |         6.30 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[112][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/buf_front_we2_out                        | u_rear/u_ejector_ctrl/rst_n |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/buf_rear_we_i_1_n_0                      | u_rear/u_ejector_ctrl/rst_n |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/buf_front_we_reg_0[0]                    | u_rear/u_ejector_ctrl/rst_n |                9 |             63 |         7.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[132][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[12][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[133][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[135][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[129][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[102][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[106][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[122][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[107][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[11][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[0][62]_i_1_n_0             |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[123][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[126][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[119][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[124][62]_i_1_n_0           |                             |               14 |             63 |         4.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[105][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[110][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[111][62]_i_1_n_0           |                             |               16 |             63 |         3.94 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[113][62]_i_1_n_0           |                             |               12 |             63 |         5.25 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[108][62]_i_1_n_0           |                             |               20 |             63 |         3.15 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[109][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[117][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[114][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[115][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[120][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[103][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[116][62]_i_1_n_0           |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[118][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[101][62]_i_1_n_0           |                             |               19 |             63 |         3.32 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[10][62]_i_1_n_0            |                             |               11 |             63 |         5.73 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[121][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[130][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[125][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[131][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[134][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[127][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[100][62]_i_1_n_0           |                             |               20 |             63 |         3.15 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[104][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[211][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[128][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[163][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[14][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[156][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[13][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[16][62]_i_1_n_0            |                             |               13 |             63 |         4.85 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[168][62]_i_1_n_0           |                             |               17 |             63 |         3.71 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[172][62]_i_1_n_0           |                             |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/delay_mem[176][62]_i_1_n_0           |                             |               15 |             63 |         4.20 |
+|  clk_40m_IBUF_BUFG | u_rear/u_ejector_ctrl/ejector_out[62]_i_1_n_0              | u_rear/u_ejector_ctrl/rst_n |               26 |             63 |         2.42 |
+|  clk_40m_IBUF_BUFG | u_rear/gen_binner.u_binner/defect_valid_i_1_n_0            | u_rear/u_ejector_ctrl/rst_n |               18 |             63 |         3.50 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_rx/u_crc16/E[0]                             | u_rear/u_ejector_ctrl/rst_n |               18 |             72 |         4.00 |
+|  clk_40m_IBUF_BUFG | u_rear/u_buf_63b/E[0]                                      | u_rear/u_ejector_ctrl/rst_n |               21 |             86 |         4.10 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rc_slave/E[0]                                     | u_rear/u_ejector_ctrl/rst_n |               23 |             87 |         3.78 |
+|  clk_40m_IBUF_BUFG | u_rear/u_rs485_rx/u_manch_dec/FSM_onehot_state_reg[1][0]   | u_rear/u_ejector_ctrl/rst_n |               18 |            137 |         7.61 |
+|  clk_40m_IBUF_BUFG |                                                            | u_rear/u_ejector_ctrl/rst_n |               51 |            202 |         3.96 |
+|  clk_40m_IBUF_BUFG | u_rear/u_sync_slave/line_end_pulse                         | u_rear/u_ejector_ctrl/rst_n |              139 |            556 |         4.00 |
++--------------------+------------------------------------------------------------+-----------------------------+------------------+----------------+--------------+
+
+

@@ -1,0 +1,67 @@
+=== tb_data_buffer_63b ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:32:38 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_data_buffer_63b/xsim_script.tcl
+# xsim {sim_tb_data_buffer_63b} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS OR merge: 0x40000000000000ff latched simultaneously
+PASS AND merge: 0x000000000000000f
+PASS Missing Front fallback preserved Rear data (miss_cnt=1)
+TB_DATA_BUFFER_63B: ALL TESTS PASSED
+$finish called at time : 426 ns : File "./sim/tb_data_buffer_63b.v" Line 114
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:32:40 2026...
+=== tb_ejector_control ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:32:41 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_ejector_control/xsim_script.tcl
+# xsim {sim_tb_ejector_control} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: Channels 0, 31, 62 fired simultaneously after 4-line flight delay
+PASS: Coalesced 108-line (~6.05ms) valve ON + 90-line (~5.04ms) close guard verified
+PASS: force_all_off cleared all 63 channels immediately
+PASS: Autonomous STOP-drain safely closed Ch2 without decision_valid
+TB_EJECTOR_CONTROL: ALL TESTS PASSED
+$finish called at time : 160800 ns : File "./sim/tb_ejector_control.v" Line 142
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:32:43 2026...
+=== tb_rice_sorter_top ===
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:32:44 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_tb_rice_sorter_top/xsim_script.tcl
+# xsim {sim_tb_rice_sorter_top} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS Line 0: 4096-px Front(Ch0) + Rear(Ch62) merged & ACKed within 56us!
+PASS Line 1: Ejectors Ch0 and Ch62 fired simultaneously on single clock edge!
+PASS Line 2: CRC bit corruption rejected Front Ch10 & triggered Rear-only fail-safe (Ch2)
+PASS Line 3: Data link break timeout handled cleanly with Rear-only fallback
+PASS Clean Master-Slave STOP verified
+PASS System recovery & normal operation verified (Ch5|Ch6 = 0x0000000000000060)
+TB_RICE_SORTER_TOP: ALL SYSTEM TESTS PASSED
+$finish called at time : 350866567 ps : File "./sim/tb_rice_sorter_top.v" Line 240
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:32:46 2026...

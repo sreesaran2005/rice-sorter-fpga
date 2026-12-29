@@ -1,0 +1,36 @@
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:58:33 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_equiv/xsim_script.tcl
+# xsim {sim_equiv} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: tb_ejector_bram_equiv matched 100% cycle-for-cycle (fires=8, cyc=23691).
+$finish called at time : 592275 ns : File "./sim_exp/tb_ejector_bram_equiv.v" Line 156
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:58:36 2026...
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 23:58:38 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_wrap/xsim_script.tcl
+# xsim {sim_wrap} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+INFO: Rear SPI rx_ok_cnt = 4
+INFO: Front SPI ack_ok_cnt = 4
+PASS: tb_wrapper_and_spi ALL TESTS PASSED.
+$finish called at time : 286700 ns : File "./sim_exp/tb_wrapper_and_spi.v" Line 246
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:58:40 2026...

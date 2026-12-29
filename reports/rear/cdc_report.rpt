@@ -1,0 +1,19 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Fri Dec  4 20:57:28 2026
+| Host         : Vivado host running 64-bit major release  (build 9200)
+| Command      : report_cdc -file vivado/cdc_report.rpt
+| Design       : rice_sorter_top
+| Device       : 7a50t-fgg484
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+CDC Report
+
+Severity  Source Clock  Destination Clock  CDC Type                 Exceptions  Endpoints  Safe  Unsafe  Unknown  No ASYNC_REG  
+--------  ------------  -----------------  -----------------------  ----------  ---------  ----  ------  -------  ------------  
+Critical  rear_clk      front_clk          No Common Primary Clock  None                1     0       1        0             1  
+Critical  front_clk     rear_clk           No Common Primary Clock  None                2     0       2        0             2  
+
